@@ -8,7 +8,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 const metadata = {
   title: 'Job Aid: Evaluating AI-Generated Content',
   description:
-    'A structured, repeatable framework for judging AI-drafted content against explicit criteria, with a rationale-writing method and a worked example.',
+    'A two-page job aid for judging AI-drafted learning content: a repeatable method on page one, and a real AI draft checked line by line on page two.',
 };
 ---
 
@@ -19,8 +19,8 @@ const metadata = {
       <span class="text-accent dark:text-white">AI-Generated Content</span>
     </Fragment>
     <Fragment slot="subtitle">
-      A one-page framework for judging AI-drafted content against explicit criteria, writing a rationale that holds
-      up, and catching what a fluent-sounding draft can still get wrong.
+      A two-page job aid for judging AI-drafted content against explicit criteria, and a real review that shows what a
+      fluent-sounding draft can still get wrong.
     </Fragment>
   </Hero>
 
@@ -31,9 +31,9 @@ const metadata = {
         output from confident-sounding output, and say precisely why, before it ships rather than after.
       </p>
       <p class="mb-4">
-        This job aid formalizes how I review AI-drafted content: four criteria in priority order, a checklist for
-        catching what a fluent read misses, and a method for writing a rationale that leads with the decisive factor
-        instead of building up to it.
+        This job aid formalizes how I review AI-drafted content: a decision rule (approve, revise or reject), four checks in
+        priority order, checklists for learning content and AI-made quiz items, and a review log. Page two applies it to a
+        real AI draft of a Moodle how-to, checked against the Moodle documentation and a test site I built.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a
@@ -48,7 +48,7 @@ const metadata = {
       <div class="flex items-center justify-center h-full py-8">
         <img
           src="/downloads/ai-content-evaluation-job-aid-preview.png"
-          alt="Preview of the one-page job aid. Sections cover why this matters, four evaluation criteria in priority order, a repeatable checklist, a rationale-writing method, and a worked example comparing two draft responses."
+          alt="Preview of page one of the two-page job aid. It shows a decision table (approve, revise, reject), four checks in priority order, two checklists, and a review log. Page two shows a real AI draft with line-by-line findings."
           class="w-full max-w-md rounded-lg shadow-md border border-gray-200 dark:border-gray-700"
           loading="lazy"
         />
@@ -61,12 +61,12 @@ const metadata = {
 
   <Features3
     tagline="What It Covers"
-    title="Five sections, one page"
+    title="Method on page one, a real review on page two"
     columns={3}
     items={[
       {
-        title: 'Why it matters',
-        description: 'The case for critical review over accepting a fluent first draft.',
+        title: 'Decision rule',
+        description: 'Approve, revise or reject, with a clear rule for each.',
         icon: 'tabler:bulb',
       },
       {
@@ -76,18 +76,18 @@ const metadata = {
         icon: 'tabler:list-numbers',
       },
       {
-        title: 'A repeatable checklist',
-        description: 'Terminology, transitions, unstated assumptions, references, and constraint compliance.',
+        title: 'Two checklists',
+        description: 'One for learning content and one for AI-made quiz or exam items, plus a review log.',
         icon: 'tabler:checklist',
       },
       {
-        title: 'Rationale method',
-        description: 'Lead with the decisive factor, one piece of evidence, then stop. Write to the limit, not under it.',
+        title: 'Evidence, labeled',
+        description: 'Each finding is tagged SOURCE (the documentation), LAB (a test site), or both, so you can see how it was checked.',
         icon: 'tabler:message-2',
       },
       {
-        title: 'Worked example',
-        description: 'Two draft responses compared against the criteria, with a properly constrained rationale.',
+        title: 'A real worked example',
+        description: 'An unedited AI draft, six findings by line, corrected lines, and the decision with its reason.',
         icon: 'tabler:briefcase',
       },
       {
