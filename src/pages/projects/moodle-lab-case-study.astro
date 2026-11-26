@@ -1,0 +1,209 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Case Study: Building and Testing a Moodle 4.5 Lab',
+  description:
+    'I built a Moodle 4.5 test site, ran backup, restore, SCORM, H5P and bulk enrollment, and documented what broke and how I fixed it. Every finding is labeled as tested or from the documentation.',
+};
+
+const findings = [
+  ['Backup and restore', 'Backed up the course and restored it as a new course with a new start date.', 'Activity due dates moved by the same number of days as the start date. Student data kept its original dates. Both steps ran as background tasks.'],
+  ['Restore into an existing course', 'Tried merge, and delete-then-restore.', 'Merging added every activity a second time. Delete-then-restore was clean.'],
+  ['Automated backups', 'Turned them on and ran the task.', 'Nothing runs right away. Courses are scheduled for the next run, then queued for cron. The Backups report shows "OK" or "pending".'],
+  ['Errors', 'Reproduced the admin conflict and the upload-size error.', 'The admin conflict stops the restore until an admin setting is turned on. Teachers see the upload limit. Admins do not.'],
+  ['SCORM 1.2', 'Uploaded a sample package, ran it as a student, read the reports.', 'Moodle recorded score, completion and grade. A copy that never reports its result left the learner "incomplete" even though the screen said "Passed".'],
+  ['H5P', 'Installed the content types and added a question set.', 'Scores and completion were right, but the attempt count was wrong until I fixed my own package.'],
+  ['Bulk enrollment', 'Uploaded a CSV of 30 learners plus 4 deliberately bad rows.', 'The good rows all worked. Two bad rows still said "New user": one was enrolled with an invalid email and one was created with no enrollment.'],
+];
+
+const problems = [
+  ['Backup and restore sat on "pending".', 'They are background tasks. They finish when cron runs.'],
+  ['A restore doubled my content.', 'I had chosen merge. Restoring as a new course, or deleting first, avoids it.'],
+  ['"Trying to restore user \'admin\'... will cause conflict."', 'A backup from another site has its own admin account. Turning on "Allow admin conflict resolution" fixed it. I reproduced this with a backup I altered to look like it came from another site.'],
+  ['A SCORM package that never reported a result.', 'The learner saw "Passed" but Moodle recorded nothing. The fix is to set tracking when publishing, republish and re-test.'],
+  ['My hand-built H5P gave four attempts per run.', 'I had left out the sub-question IDs that H5P authoring tools add. Adding them gave one attempt, as designed.'],
+  ['My first H5P package was rejected.', 'The zip had an empty folder entry. Re-zipping without folder entries fixed it.'],
+  ['The CSV import\'s Status column hid two problems.', 'I now check the Email and Enrolments columns and the summary counts, not just Status.'],
+];
+---
+
+<Layout metadata={metadata}>
+  <Hero tagline="Case Study · Moodle 4.5 · LMS Administration · Testing">
+    <Fragment slot="title">
+      Building and Testing<br />
+      <span class="text-accent dark:text-white">a Moodle 4.5 Lab</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      I built a Moodle test site, ran the admin tasks a course editor or site admin actually does, and wrote down what
+      broke, so the job aids I published say what I tested and what I only read in the documentation.
+    </Fragment>
+  </Hero>
+
+  <Content tagline="Why I Built It" title="Past publishing: the admin side of an LMS" isReversed>
+    <Fragment slot="content">
+      <p class="mb-4">
+        Many learning-design roles want more than publishing content. They want someone who can set up courses, enroll
+        people, upload packages and read the reports.
+      </p>
+      <p class="mb-4">
+        In 2019 I installed and configured Moodle on an on-premises server for a Tacoma Community College program
+        (Unloop, February to May 2019). I set up the courses and user access for about 20 students on a private network
+        with no public internet, and I had no IT support. The course was assigned to me, and setup and configuration
+        were my part. I wanted a current, documented and repeatable version of that experience on Moodle 4.5.
+      </p>
+      <p>
+        The lab is local and for testing only: Moodle 4.5.16+ in Docker, with a web container, a MariaDB database and a
+        cron container, plus a small practice course, one teacher account and two student accounts. There are no real
+        learners and no client material.
+      </p>
+    </Fragment>
+    <Fragment slot="bg">
+      <div class="absolute inset-0 section-pattern-b"></div>
+    </Fragment>
+  </Content>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 md:px-6">
+    <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">What I Found</p>
+    <h2 class="text-3xl font-bold tracking-tighter font-heading mb-6">What I tested, and what happened</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm border-collapse">
+        <caption class="sr-only">Areas tested in the Moodle lab, what I did, and what I found</caption>
+        <thead>
+          <tr class="bg-gray-100 dark:bg-gray-800">
+            <th scope="col" class="p-3 border border-gray-200 dark:border-gray-700">Area</th>
+            <th scope="col" class="p-3 border border-gray-200 dark:border-gray-700">What I did</th>
+            <th scope="col" class="p-3 border border-gray-200 dark:border-gray-700">What I found</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            findings.map(([area, did, found]) => (
+              <tr>
+                <th scope="row" class="p-3 border border-gray-200 dark:border-gray-700 font-semibold align-top">{area}</th>
+                <td class="p-3 border border-gray-200 dark:border-gray-700 align-top">{did}</td>
+                <td class="p-3 border border-gray-200 dark:border-gray-700 align-top">{found}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 md:px-6">
+    <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">Troubleshooting</p>
+    <h2 class="text-3xl font-bold tracking-tighter font-heading mb-6">Seven problems, and how I fixed them</h2>
+    <ol class="space-y-4 list-decimal pl-6">
+      {
+        problems.map(([what, fix]) => (
+          <li>
+            <strong>{what}</strong> {fix}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 md:px-6">
+    <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">Evidence</p>
+    <h2 class="text-3xl font-bold tracking-tighter font-heading mb-6">From the test site</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      <figure>
+        <img
+          src="/projects/moodle-lab/scorm-activity-completion.jpg"
+          alt="Moodle activity completion report. One student has a checked box on the working SCORM package and an empty box on the SCORM package that never reported a result."
+          class="w-full rounded-lg border border-gray-200 dark:border-gray-700"
+          loading="lazy"
+        />
+        <figcaption class="text-sm text-muted mt-2">
+          Completion report: the working SCORM package is checked, the one that never reported is not.
+        </figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/projects/moodle-lab/admin-conflict.jpg"
+          alt="Moodle restore wizard stopped at step 6 with the message: Trying to restore user 'admin' from backup file will cause conflict."
+          class="w-full rounded-lg border border-gray-200 dark:border-gray-700"
+          loading="lazy"
+        />
+        <figcaption class="text-sm text-muted mt-2">The admin conflict stops the restore at step 6.</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/projects/moodle-lab/h5p-attempts-report.jpg"
+          alt="Moodle H5P attempts report listing four attempts for one learner run: one with a score of 3 out of 3 and three with 1 out of 1."
+          class="w-full rounded-lg border border-gray-200 dark:border-gray-700"
+          loading="lazy"
+        />
+        <figcaption class="text-sm text-muted mt-2">
+          Four attempts for one run, caused by my hand-built content, not by Moodle.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Features3
+    tagline="What I Made From It"
+    title="Two job aids, built from the results"
+    columns={2}
+    items={[
+      {
+        title: 'Back Up and Restore a Moodle Course',
+        description:
+          'Two pages. Which path to pick, the screens in order, what goes wrong. Each row is tagged TESTED or DOCS ONLY.',
+        icon: 'tabler:database-export',
+        callToAction: { text: 'View the job aid', href: '/projects/moodle-backup-restore-job-aid' },
+      },
+      {
+        title: 'Evaluating AI-Generated Content',
+        description:
+          'Two pages. Page two reviews a real AI draft of the Moodle how-to against the documentation and this lab.',
+        icon: 'tabler:list-check',
+        callToAction: { text: 'View the job aid', href: '/projects/ai-content-evaluation-framework' },
+      },
+    ]}
+  />
+
+  <section class="mx-auto max-w-6xl px-4 py-12 md:px-6">
+    <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase mb-2">Honest Limits</p>
+    <h2 class="text-3xl font-bold tracking-tighter font-heading mb-6">What this does and does not show</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700">
+        <h3 class="text-lg font-bold mb-2">It shows</h3>
+        <p>
+          Hands-on use of Moodle admin tasks (backup, restore, automated backups, SCORM and H5P tracking, reports and CSV
+          enrollment), troubleshooting from evidence, and honest labeling of what was verified.
+        </p>
+      </div>
+      <div class="p-5 rounded-xl border border-gray-200 dark:border-gray-700">
+        <h3 class="text-lg font-bold mb-2">It does not show</h3>
+        <p>
+          Production administration at scale, learner outcomes, or work with a real Storyline package yet. The SCORM and
+          H5P content are sample packages I built for testing. I tested mostly as a site administrator, and the 30 CSV
+          learners are simulated.
+        </p>
+      </div>
+    </div>
+    <p class="mt-6">
+      <strong>Next:</strong> publish one of my Storyline courses as SCORM, upload it, run a learner through it and add
+      the result here. I have not done that yet.
+    </p>
+  </section>
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: 'View All Projects', href: '/projects' },
+      { text: 'Get in Touch', href: '/about#contact' },
+    ]}
+  >
+    <Fragment slot="title">Interested in working together?</Fragment>
+    <Fragment slot="subtitle"
+      >I'm currently available for remote instructional design and eLearning development work.</Fragment
+    >
+  </CallToAction>
+</Layout>
