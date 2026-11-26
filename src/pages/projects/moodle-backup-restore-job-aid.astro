@@ -1,0 +1,117 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features3 from '~/components/widgets/Features3.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Job Aid: Back Up and Restore a Moodle Course',
+  description:
+    'A two-page Moodle 4.5 job aid for backing up and restoring a course, built from a test site I set up and checked against the Moodle documentation. Every claim is labeled TESTED or DOCS ONLY.',
+};
+---
+
+<Layout metadata={metadata}>
+  <Hero tagline="Job Aid · Moodle 4.5 · Backup and Restore">
+    <Fragment slot="title">
+      Back Up and Restore<br />
+      <span class="text-accent dark:text-white">a Moodle Course</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      A two-page job aid for course editors and site admins: which path to pick, the screens in order, what goes wrong,
+      and how I know. Built from a Moodle 4.5 test site I set up myself.
+    </Fragment>
+  </Hero>
+
+  <Content tagline="The Job Aid" title="A how-to that says how it was checked" isReversed>
+    <Fragment slot="content">
+      <p class="mb-4">
+        Moodle backup and restore looks simple until a restore doubles your content, moves your due dates, or sits on
+        "pending" for no visible reason. Most how-tos skip those moments because nobody ran the steps to find them.
+      </p>
+      <p class="mb-4">
+        I built a Moodle 4.5.16+ test site in Docker, made a small practice course, and ran the backups and restores
+        myself: restore as a new course, merge, delete and restore, automated backups, and the error screens. The aid
+        tags every row <strong>TESTED</strong> (I saw it happen) or <strong>DOCS ONLY</strong> (it comes from the
+        Moodle documentation and I have not reproduced it).
+      </p>
+      <p class="mb-4">
+        I tested mostly as a site administrator. The upload limit was also tested as a teacher, and the admin conflict
+        used a backup I altered to mimic another site. The aid says so.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          class="btn btn-primary"
+          href="/downloads/Moodle_Backup_Restore_Job_Aid_JonathanRoot.pdf"
+          download
+          aria-label="Download the Moodle job aid as a PDF">Download the PDF</a
+        >
+      </div>
+    </Fragment>
+    <Fragment slot="image">
+      <div class="flex items-center justify-center h-full py-8">
+        <img
+          src="/downloads/moodle-backup-restore-job-aid-preview.png"
+          alt="Preview of page one of the two-page Moodle job aid. It shows a table for choosing a path by goal, the five backup screens and seven restore screens, and two screenshots of the Moodle backup and restore wizard."
+          class="w-full max-w-md rounded-lg shadow-md border border-gray-200 dark:border-gray-700"
+          loading="lazy"
+        />
+      </div>
+    </Fragment>
+    <Fragment slot="bg">
+      <div class="absolute inset-0 section-pattern-b"></div>
+    </Fragment>
+  </Content>
+
+  <Features3
+    tagline="What It Covers"
+    title="Choose, follow, troubleshoot"
+    columns={3}
+    items={[
+      {
+        title: 'Which path do you need?',
+        description: 'Safe copy, new term, start over, merge, or scheduled backups, each with what to watch for.',
+        icon: 'tabler:route',
+      },
+      {
+        title: 'The screens, in order',
+        description: 'Five backup screens and seven restore screens, with the choices that matter on each.',
+        icon: 'tabler:list-numbers',
+      },
+      {
+        title: 'If something looks wrong',
+        description:
+          'Pending jobs, doubled content, shifted dates, the admin conflict, and the upload limit, with the cause and the fix.',
+        icon: 'tabler:bug',
+      },
+      {
+        title: 'A before-you-restore checklist',
+        description: 'Five checks that prevent most restore mistakes.',
+        icon: 'tabler:checklist',
+      },
+      {
+        title: 'A lab comparison',
+        description: 'The original course against the restored copy, including the 133-day date shift.',
+        icon: 'tabler:table',
+      },
+      {
+        title: 'Honest evidence labels',
+        description: 'Each row says whether I tested it or took it from the documentation.',
+        icon: 'tabler:certificate',
+      },
+    ]}
+  />
+
+  <CallToAction
+    actions={[
+      { variant: 'primary', text: 'View All Projects', href: '/projects' },
+      { text: 'Get in Touch', href: '/about#contact' },
+    ]}
+  >
+    <Fragment slot="title">Interested in working together?</Fragment>
+    <Fragment slot="subtitle"
+      >I'm currently available for remote instructional design and eLearning development work.</Fragment
+    >
+  </CallToAction>
+</Layout>
